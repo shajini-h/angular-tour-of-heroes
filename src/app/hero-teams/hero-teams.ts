@@ -1,12 +1,15 @@
 import { Component } from '@angular/core';
 import { Hero } from '../hero';
 import { HeroService } from '../hero.service';
+import { FormsModule } from '@angular/forms';
+import { AddTeamMember } from './add-team-member/add-team-member';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-hero-teams',
-  standalone: false,
   templateUrl: './hero-teams.html',
   styleUrl: './hero-teams.scss',
+  imports: [FormsModule, AddTeamMember, CommonModule]
 })
 export class HeroTeams {
   constructor(private heroService: HeroService) {}

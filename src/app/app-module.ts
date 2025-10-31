@@ -14,12 +14,11 @@ import { InMemoryDataService } from './in-memory-data.service';
 import { HeroSearch } from './hero-search/hero-search';
 import { HeroTeams } from './hero-teams/hero-teams';
 import { AddTeamMember } from './hero-teams/add-team-member/add-team-member';
+import { CommonModule } from '@angular/common';
 
 @NgModule({
   declarations: [
     App,
-    HeroTeams,
-    AddTeamMember,
   ],
   imports: [
     HttpClientModule,
@@ -29,6 +28,9 @@ import { AddTeamMember } from './hero-teams/add-team-member/add-team-member';
     BrowserModule,
     AppRoutingModule,
     FormsModule,
+    CommonModule,
+    HeroTeams,
+    AddTeamMember,
     Dashboard,
     Heroes,
     HeroDetail,

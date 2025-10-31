@@ -4,7 +4,6 @@ import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-messages',
-  // standalone: true,
   templateUrl: './messages.html',
   styleUrl: './messages.scss',
   imports: [CommonModule]

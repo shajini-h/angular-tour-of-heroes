@@ -7,7 +7,6 @@ import { HeroSearch } from '../hero-search/hero-search';
 
 @Component({
   selector: 'app-dashboard',
-  // standalone: false,
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss',
   imports: [NgFor, RouterModule, HeroSearch]

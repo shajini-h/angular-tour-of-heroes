@@ -9,7 +9,6 @@ import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-heroes',
-  // standalone: true,
   templateUrl: './heroes.html',
   styleUrl: './heroes.scss',
   imports: [NgFor, FormsModule, RouterModule]

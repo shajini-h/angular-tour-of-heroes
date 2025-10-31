@@ -8,7 +8,6 @@ import { Location } from '@angular/common';
 
 @Component({
   selector: 'app-hero-detail',
-  // standalone: true,
   templateUrl: './hero-detail.html',
   styleUrl: './hero-detail.scss',
   imports: [UpperCasePipe, FormsModule, CommonModule]
@@ -21,7 +20,7 @@ export class HeroDetail {
     private location: Location
   ) { }
 
-  @Input() hero?: Hero;
+  @Input() hero: Hero = { id: 0, name: '' };
 
   ngOnInit(): void {
     this.getHero();
