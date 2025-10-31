@@ -1,0 +1,36 @@
+<h2 class="underline">Fill up Team Details</h2>
+
+<label for="team-name">Team Name:</label>
+<!-- <input id="team-name" #teamName (input)="setTeamName(teamName.value)" /> -->
+ <input id="team-name" [(ngModel)]="teamName" />
+<br />
+<label for="team-leader">Team Leader:</label>
+<select id="team-leader" #teamLeader [(ngModel)]="teamLeaderId" (change)="onSelectTeamLeader()">
+  <option *ngFor="let hero of heroes" [ngValue]="hero.id">
+    {{hero.name}}
+  </option>
+</select>
+
+<br />
+<h3 *ngIf="teamLeaderId" >Team Members</h3>
+<ul>
+  <li *ngFor="let member of teamMembers">{{ member.name }}</li>
+</ul>
+
+
+<div *ngIf="showAddMemberSection" class="add-member-section">
+  <app-add-team-member 
+    [availableMembers]="availableMembers" 
+    (addMemberClicked)="addMember($event)"
+  ></app-add-team-member>
+</div>
+
+
+
+<button *ngIf="teamLeaderId"
+  type="button" class="add-button" (click)="toggleAddMemberSection()">
+  Add Team Member
+</button>
+
+<br />
+<button type="button" class="add-button" (click)="saveTeam()">Save</button>

@@ -1,0 +1,41 @@
+
+.add-button {
+ padding: .5rem 1.5rem;
+ font-size: 1rem;
+ margin-bottom: 2rem;
+}
+
+label {
+  display: inline-block; /* or inline-block */
+  font-weight: bold;
+  font-weight: bold;
+  font-size: 1.2rem;
+  padding-top: 1rem;
+}
+
+input {
+  height: 2rem;
+  font-size: 1rem;
+  // padding-left: .5rem;
+  margin-left: 1rem;
+  width: 200px;
+  box-sizing: border-box;
+}
+
+select {
+  height: 2rem;
+  font-size: 1rem;
+  margin-left: 0.35rem;
+  width: 200px;
+  box-sizing: border-box;
+}
+
+.underline {
+  text-decoration: underline;
+}
+
+.add-member-section {
+  background: #ebe9f8;
+  width: 400px;
+  padding: 1rem;
+}

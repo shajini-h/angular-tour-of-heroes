@@ -1,0 +1,8 @@
+  <label for="member-select">Select Member:</label>
+  <select id="member-select" [(ngModel)]="selectedMemberId">
+    <option *ngFor="let member of availableMembers()" [ngValue]="member.id">
+      {{ member.name }}
+    </option>
+  </select>
+
+  <button type="button" (click)="addMember()">Add</button>
