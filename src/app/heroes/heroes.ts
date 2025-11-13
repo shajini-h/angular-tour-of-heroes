@@ -2,10 +2,10 @@ import { Component, OnInit } from '@angular/core';
 import { Hero } from '../hero';
 import { NgFor, NgIf, UpperCasePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { HeroDetail } from '../hero-detail/hero-detail';
 import { HeroService } from '../hero.service';
 import { MessageService } from '../message.service';
 import { RouterModule } from '@angular/router';
+import { NgxSpinnerService } from 'ngx-spinner';
 
 @Component({
   selector: 'app-heroes',
@@ -15,9 +15,13 @@ import { RouterModule } from '@angular/router';
 })
 export class Heroes implements OnInit{
 
-  constructor(private readonly heroService: HeroService, private readonly messageService: MessageService) {}
+  constructor(
+    private readonly heroService: HeroService, 
+    private readonly messageService: MessageService,
+    private spinner: NgxSpinnerService
+  ) {}
 
-  hero: Hero = { id: 1, name: 'Windstorm' };
+  hero: Hero = { id: 1, name: 'Windstorm', age: 64, description: 'A powerful storm hero' };
   heroes: Hero[] = [];
 
   // selectedHero?: Hero;
@@ -28,7 +32,11 @@ export class Heroes implements OnInit{
   // }
 
   getHeroes(): void {
-    this.heroService.getHeroes().subscribe(heroes => this.heroes = heroes);
+    this.spinner.show();
+    this.heroService.getHeroes().subscribe(heroes => {
+      this.heroes = heroes;
+      this.spinner.hide();
+    });
   }
 
   ngOnInit(): void {

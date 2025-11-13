@@ -4,5 +4,12 @@
   <a routerLink="/heroes">Heroes</a>
   <a routerLink="/hero-teams">Hero Teams</a>
 </nav>
+<ngx-spinner
+  bdColor="rgba(0,0,0,0.3)"
+  size="medium"
+  color="#fff"
+  type="ball-spin-clockwise"
+  [fullScreen]="false">
+</ngx-spinner>
 <router-outlet></router-outlet>
 <app-messages></app-messages>

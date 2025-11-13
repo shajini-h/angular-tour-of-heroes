@@ -1,10 +1,33 @@
-<div *ngIf="hero">
-  <h2>{{hero.name | uppercase}} Details</h2>
-  <div>id: {{hero.id}}</div>
-  <div>
-    <label for="hero-name">Hero name: </label>
-    <input id="hero-name" [(ngModel)]="hero.name" placeholder="name">
-  </div>
+<div class="hero-details-page">
+    <div class="hero-title">
+      <h2>{{hero.name | uppercase}} Details</h2>
+    </div>
+    <div class="row-container">
+      <div class="hero-details">
+        <div>Hero name:</div>
+        <div><input id="hero-name" [(ngModel)]="hero.name" placeholder="name"></div>
+
+        <div>Id:</div>
+        <div>{{ hero.id }}</div>
+
+        <div>Age:</div>
+        <div>{{ hero.age }}</div>
+
+        <div>Description:</div>
+        <div>{{ hero.description }}</div>
+      </div>
+      <div>
+        <img 
+          src="assets/profile-icon.avif" 
+          class="hero-image"
+        />
+      </div>
+    </div>
+
+    <div>
+      <button type="button" (click)="goBack()">Go Back</button>
+      <button type="button" (click)="save()">Save</button>
+    </div>
+
 </div>
-<button type="button" (click)="goBack()">Go Back</button>
-<button type="button" (click)="save()">Save</button>
+

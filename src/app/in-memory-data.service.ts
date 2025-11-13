@@ -8,15 +8,15 @@ import { Hero } from './hero';
 export class InMemoryDataService implements InMemoryDbService{
   createDb() {
     const heroes = [
-      { id: 12, name: 'Dr. Nice' },
-      { id: 13, name: 'Bombasto' },
-      { id: 14, name: 'Celeritas' },
-      { id: 15, name: 'Magneta' },
-      { id: 16, name: 'RubberMan' },
-      { id: 17, name: 'Dynama' },
-      { id: 18, name: 'Dr. IQ' },
-      { id: 19, name: 'Magma' },
-      { id: 20, name: 'Tornado' }
+      { id: 12, name: 'Dr. Nice', age: 45, description: 'A kind and intelligent hero' },
+      { id: 13, name: 'Bombasto', age: 38, description: 'A hero with explosive powers' },
+      { id: 14, name: 'Celeritas', age: 29, description: 'A super fast hero' },
+      { id: 15, name: 'Magneta', age: 34, description: 'A hero with magnetic abilities' },
+      { id: 16, name: 'RubberMan', age: 40, description: 'A hero who can stretch his body' },
+      { id: 17, name: 'Dynama', age: 31, description: 'A dynamic and energetic hero' },
+      { id: 18, name: 'Dr. IQ', age: 50, description: 'A hero with super intelligence' },
+      { id: 19, name: 'Magma', age: 45, description: 'A hero with volcanic powers' },
+      { id: 20, name: 'Tornado', age: 36, description: 'A hero who can control winds' }
     ];
     return {heroes};
   }

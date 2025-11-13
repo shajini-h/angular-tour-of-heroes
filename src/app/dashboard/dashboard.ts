@@ -4,6 +4,7 @@ import { Hero } from '../hero';
 import { NgFor } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { HeroSearch } from '../hero-search/hero-search';
+import { NgxSpinnerService } from 'ngx-spinner';
 
 @Component({
   selector: 'app-dashboard',
@@ -14,14 +15,21 @@ import { HeroSearch } from '../hero-search/hero-search';
 export class Dashboard implements OnInit {
   heroes: Hero[] = [];
 
-  constructor(private heroService: HeroService) { }
+  constructor(
+    private heroService: HeroService,
+    private spinner: NgxSpinnerService
+  ) { }
 
   ngOnInit(): void {
     this.getHeroes();
   }
 
   getHeroes(): void {
+    this.spinner.show();
     this.heroService.getHeroes()
-      .subscribe(heroes => this.heroes = heroes.slice(1, 5));
+      .subscribe(heroes => {
+        this.heroes = heroes.slice(1, 5);
+        this.spinner.hide();
+      });
   }
 }

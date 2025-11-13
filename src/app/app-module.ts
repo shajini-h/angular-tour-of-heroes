@@ -1,4 +1,4 @@
-import { NgModule, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { importProvidersFrom, NgModule, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { BrowserModule, provideClientHydration, withEventReplay } from '@angular/platform-browser';
 
 import { AppRoutingModule } from './app-routing-module';
@@ -15,6 +15,8 @@ import { HeroSearch } from './hero-search/hero-search';
 import { HeroTeams } from './hero-teams/hero-teams';
 import { AddTeamMember } from './hero-teams/add-team-member/add-team-member';
 import { CommonModule } from '@angular/common';
+import { NgxSpinnerModule } from "ngx-spinner";
+import { BrowserAnimationsModule, provideAnimations } from '@angular/platform-browser/animations';
 
 @NgModule({
   declarations: [
@@ -26,6 +28,8 @@ import { CommonModule } from '@angular/common';
       InMemoryDataService, { dataEncapsulation: false }
     ),
     BrowserModule,
+    BrowserAnimationsModule,
+    NgxSpinnerModule,
     AppRoutingModule,
     FormsModule,
     CommonModule,
@@ -40,7 +44,9 @@ import { CommonModule } from '@angular/common';
   ],
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideClientHydration(withEventReplay())
+    provideClientHydration(withEventReplay()),
+    importProvidersFrom(NgxSpinnerModule),
+    provideAnimations()
   ],
   bootstrap: [App]
 })

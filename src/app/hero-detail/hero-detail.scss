@@ -22,3 +22,40 @@ button:disabled {
   color: #ccc;
   cursor: auto;
 }
+
+.row-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.hero-details-page {
+  display: flex;
+  flex-direction: column;
+  // align-items: center;
+  // gap: 20px;
+}
+
+.hero-title {
+  // align-self: start
+}
+
+.hero-details {
+  // // align-self: start
+    margin-top: auto;       /* pushes it down */
+  margin-bottom: auto; 
+  display: grid;
+  grid-template-columns: max-content 1fr; /* left fits label, right fills rest */
+  column-gap: 8px; /* spacing between label and value */
+  row-gap: 4px;    /* spacing between rows */
+  align-items: center;
+}
+
+
+.hero-image {
+  width: 100%;
+  max-width: 250px;
+  min-width: 150px;
+  height: auto
+}

@@ -4,6 +4,7 @@ import { HeroService } from '../hero.service';
 import { FormsModule } from '@angular/forms';
 import { AddTeamMember } from './add-team-member/add-team-member';
 import { CommonModule } from '@angular/common';
+import { NgxSpinnerService } from 'ngx-spinner';
 
 @Component({
   selector: 'app-hero-teams',
@@ -12,7 +13,10 @@ import { CommonModule } from '@angular/common';
   imports: [FormsModule, AddTeamMember, CommonModule]
 })
 export class HeroTeams {
-  constructor(private heroService: HeroService) {}
+  constructor(
+    private heroService: HeroService,
+    private spinner: NgxSpinnerService
+) {}
 
   teamName: string = '';
   teamLeaderId: number = 0;
@@ -24,8 +28,12 @@ export class HeroTeams {
   teamMembers: Hero[] = [];
 
   getHeroes() : void {
+    this.spinner.show();
     this.heroService.getHeroes()
-      .subscribe(heroes => this.heroes = heroes);
+      .subscribe(heroes => {
+        this.heroes = heroes;
+        this.spinner.hide();
+      });
   }
 
   ngOnInit(): void {

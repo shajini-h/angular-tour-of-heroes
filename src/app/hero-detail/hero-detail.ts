@@ -5,6 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { HeroService } from '../hero.service';
 import { Location } from '@angular/common';
+import { NgxSpinnerService, NgxSpinnerComponent } from 'ngx-spinner';
 
 @Component({
   selector: 'app-hero-detail',
@@ -17,19 +18,24 @@ export class HeroDetail {
   constructor(
     private route: ActivatedRoute,
     private heroService: HeroService,
-    private location: Location
+    private location: Location,
+    private spinner: NgxSpinnerService
   ) { }
 
-  @Input() hero: Hero = { id: 0, name: '' };
+  @Input() hero: Hero = { id: 0, name: '', age: 0, description: '' };
 
   ngOnInit(): void {
     this.getHero();
   }
 
   getHero(): void {
+    this.spinner.show();
     const id = this.route.snapshot.paramMap.get('id');
     if (id) {
-      this.heroService.getHero(parseInt(id)).subscribe(hero => this.hero = hero);
+      this.heroService.getHero(parseInt(id)).subscribe(hero => {
+        this.hero = hero
+        this.spinner.hide();
+    });
     }
   }
 
