@@ -1,36 +1,89 @@
-<h2 class="underline">Fill up Team Details</h2>
+<h2>Fill up Team Details</h2>
 
-<label for="team-name">Team Name:</label>
-<!-- <input id="team-name" #teamName (input)="setTeamName(teamName.value)" /> -->
- <input id="team-name" [(ngModel)]="teamName" />
-<br />
-<label for="team-leader">Team Leader:</label>
-<select id="team-leader" #teamLeader [(ngModel)]="teamLeaderId" (change)="onSelectTeamLeader()">
-  <option *ngFor="let hero of heroes" [ngValue]="hero.id">
-    {{hero.name}}
-  </option>
-</select>
+<div class="page-layout">
+  <div>
+    <label for="team-name">Team Name:</label>
+    <!-- <input id="team-name" #teamName (input)="setTeamName(teamName.value)" /> -->
+    <input id="team-name" [(ngModel)]="teamName" />
+    <br />
+    <label for="team-leader">Team Leader:</label>
+    <select id="team-leader" #teamLeader [(ngModel)]="teamLeaderId" (change)="onSelectTeamLeader()">
+      <option *ngFor="let hero of heroes" [ngValue]="hero.id">
+        {{hero.name}}
+      </option>
+    </select>
 
-<br />
-<h3 *ngIf="teamLeaderId" >Team Members</h3>
-<ul>
-  <li *ngFor="let member of teamMembers">{{ member.name }}</li>
-</ul>
+    <div *ngIf="teamLeaderId" class="row">
+      <label for="add-button">Team Members:</label>
+
+      <div class="row">
+        
+        <button
+          type="button"
+          class="add-button"
+          (click)="toggleAddMemberSection()"
+        >
+        <span>
+          +&nbsp;
+        </span>
+          Add Team Member
+        </button>
+      </div>
+    </div>
+
+    <ul class="heroes">
+      <li *ngFor="let member of teamMembers">
+        <a routerLink="/detail/{{member.id}}">
+          <span class="badge">{{member.id}}</span>
+          <span class="name">{{member.name}}</span>
+        </a>
+        <button type="button" class="delete" title="delete hero"
+          (click)="delete(member)">
+          x
+        </button>
+
+      </li>
+    </ul>
 
 
-<div *ngIf="showAddMemberSection" class="add-member-section">
-  <app-add-team-member 
-    [availableMembers]="availableMembers" 
-    (addMemberClicked)="addMember($event)"
-  ></app-add-team-member>
+    <div *ngIf="showAddMemberSection" class="add-member-section">
+      <app-add-team-member 
+        [availableMembers]="availableMembers" 
+        (addMemberClicked)="addMember($event)"
+      ></app-add-team-member>
+    </div>
+
+
+    <button 
+      type="button" 
+      class="add-button" 
+      (click)="saveTeam()" 
+      [disabled]="!teamLeaderId || teamMembers.length === 0"
+    >
+      Save
+    </button>
+  </div>
+
+  <div>
+    <table>
+      <tbody>
+        <tr>
+          <th>Team ID</th>
+          <th>Name</th>
+          <th>Leader</th>
+          <th>Members</th>
+        </tr>
+        <tr *ngFor="let team of allTeams">
+          <td>{{team.id}}</td>
+          <td>{{team.name}}</td>
+          <td>{{team.leader.name}}</td>
+          <td>
+            <ul>
+              <li *ngFor="let member of team.members">{{member.name}}</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 </div>
-
-
-
-<button *ngIf="teamLeaderId"
-  type="button" class="add-button" (click)="toggleAddMemberSection()">
-  Add Team Member
-</button>
-
-<br />
-<button type="button" class="add-button" (click)="saveTeam()">Save</button>

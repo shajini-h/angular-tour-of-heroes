@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Hero } from './hero';
+import { Hero, Team } from './hero';
 import { catchError, Observable, of, tap } from 'rxjs';
 import { MessageService } from './message.service';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
@@ -15,6 +15,7 @@ export class HeroService {
   ) {}
 
   private heroesUrl = 'api/heroes';  // URL to web api
+  private teamsUrl = 'api/teams';  // URL to web api
   httpOptions = {
     headers: new HttpHeaders({ 'Content-Type': 'application/json' })
   };
@@ -41,6 +42,20 @@ export class HeroService {
       tap(_ => this.log('fetched heroes')),
       catchError(this.handleError<Hero[]>('getHeroes', []))
     )
+  }
+
+  getTeams(): Observable<Team[]> {
+    return this.http.get<Team[]>(`${this.teamsUrl}`).pipe(
+      tap(_ => this.log('fetched teams')),
+      catchError(this.handleError<Team[]>('getTeams', []))
+    )
+  }
+
+  addTeam(team: Team): Observable<Team> {
+    return this.http.post<Team>(this.teamsUrl, team, this.httpOptions).pipe(
+      tap((newTeam: Team) => this.log(`added team w id=${newTeam.id}`)),
+      catchError(this.handleError<Team>('addTeam'))
+    );
   }
 
   getHero(id: number): Observable<Hero> {

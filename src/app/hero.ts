@@ -4,3 +4,10 @@ export interface Hero {
   age: number;
   description?: string;
 }
+
+export interface Team { 
+  id: number; 
+  name: string; 
+  leader: Hero; 
+  members: Hero[]; 
+}

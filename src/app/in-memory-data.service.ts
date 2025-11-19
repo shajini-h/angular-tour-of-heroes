@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { InMemoryDbService } from 'angular-in-memory-web-api';
-import { Hero } from './hero';
+import { Hero, Team } from './hero';
 
 @Injectable({
   providedIn: 'root'
@@ -18,10 +18,25 @@ export class InMemoryDataService implements InMemoryDbService{
       { id: 19, name: 'Magma', age: 45, description: 'A hero with volcanic powers' },
       { id: 20, name: 'Tornado', age: 36, description: 'A hero who can control winds' }
     ];
-    return {heroes};
+
+    const teams: Team[] = [];
+    return {heroes, teams};
   }
 
-  genId(heroes: Hero[]): number {
+  genId(collection: any[], collectionName: string): number {
+    if (collectionName === 'heroes') {
+      return this.genHeroId(collection as Hero[]);
+    } else if (collectionName === 'teams') {
+      return this.genTeamId(collection as Team[]);
+    }
+    return 0;
+  }
+
+  genHeroId(heroes: Hero[]): number {
     return heroes.length > 0 ? Math.max(...heroes.map(hero => hero.id)) + 1 : 11;
+  }
+
+  genTeamId(teams: Team[]): number {
+    return teams.length > 0 ? Math.max(...teams.map(team => team.id)) + 1 : 0;
   }
 }

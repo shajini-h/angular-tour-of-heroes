@@ -1,16 +1,17 @@
 import { Component } from '@angular/core';
-import { Hero } from '../hero';
+import { Hero, Team } from '../hero';
 import { HeroService } from '../hero.service';
 import { FormsModule } from '@angular/forms';
 import { AddTeamMember } from './add-team-member/add-team-member';
 import { CommonModule } from '@angular/common';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-hero-teams',
   templateUrl: './hero-teams.html',
   styleUrl: './hero-teams.scss',
-  imports: [FormsModule, AddTeamMember, CommonModule]
+  imports: [FormsModule, AddTeamMember, CommonModule, RouterLink]
 })
 export class HeroTeams {
   constructor(
@@ -27,6 +28,8 @@ export class HeroTeams {
   availableMembers: Hero[] = [];
   teamMembers: Hero[] = [];
 
+  allTeams: Team[] = [];  
+
   getHeroes() : void {
     this.spinner.show();
     this.heroService.getHeroes()
@@ -38,10 +41,15 @@ export class HeroTeams {
 
   ngOnInit(): void {
     this.getHeroes();
+    // this.getTeamDetails();
   }
 
   onSelectTeamLeader() {
-    this.availableMembers = this.heroes.filter(h => h.id !== this.teamLeaderId);
+    this.availableMembers = this.heroes.filter(h => {
+      return h.id !== this.teamLeaderId && !this.teamMembers.map(m => m.id).includes(h.id);
+    });
+
+    console.log("Available members updated: ", this.availableMembers);
   }
 
   toggleAddMemberSection() {
@@ -54,9 +62,20 @@ export class HeroTeams {
 
     if (selectedMember) this.teamMembers.push(selectedMember);
       
-    this.availableMembers = this.availableMembers.filter(h => h.id !== selectedMemberId);
+    this.availableMembers = this.availableMembers.filter(h => {
+      return h.id !== this.teamLeaderId && !this.teamMembers.map(m => m.id).includes(h.id);
+    });
+
+    this.teamMembers.map(m => m.id)
 
     this.showAddMemberSection = false;
+  }
+
+  delete(member: Hero) {
+    this.teamMembers = this.teamMembers.filter(m => m.id !== member.id);
+    this.availableMembers = this.heroes.filter(h => {
+      return h.id !== this.teamLeaderId && !this.teamMembers.map(m => m.id).includes(h.id);
+    });
   }
 
   saveTeam () {
@@ -67,6 +86,35 @@ export class HeroTeams {
       " members: ", this.teamMembers
     );
 
+    this.heroService.addTeam({
+      // id: 0,
+      name: this.teamName,
+      leader: teamLeaderHero[0],
+      members: this.teamMembers
+    } as Team).subscribe({
+      next: (team) => {
+        console.log("Team added successfully: ", team);
+      },
+      error: (err) => {
+        console.error("Error adding team: ", err);
+      }
+    });
+    this.getTeamDetails();
+    this.teamLeaderId = 0;
+    this.teamMembers = [];
+    this.teamName = '';
+  }
+
+  getTeamDetails() {
+    this.heroService.getTeams().subscribe({
+      next: (teams) => {
+        console.log("Fetched teams: ", teams);
+        this.allTeams = teams;
+      },
+      error: (err) => {
+        console.error("Error fetching teams: ", err);
+      }
+    });
   }
 
 }
