@@ -2,33 +2,49 @@
 
 <div class="page-layout">
   <div>
-    <label for="team-name">Team Name:</label>
-    <!-- <input id="team-name" #teamName (input)="setTeamName(teamName.value)" /> -->
-    <input id="team-name" [(ngModel)]="teamName" />
-    <br />
-    <label for="team-leader">Team Leader:</label>
-    <select id="team-leader" #teamLeader [(ngModel)]="teamLeaderId" (change)="onSelectTeamLeader()">
-      <option *ngFor="let hero of heroes" [ngValue]="hero.id">
-        {{hero.name}}
-      </option>
-    </select>
-
-    <div *ngIf="teamLeaderId" class="row">
-      <label for="add-button">Team Members:</label>
-
-      <div class="row">
-        
-        <button
-          type="button"
-          class="add-button"
-          (click)="toggleAddMemberSection()"
-        >
-        <span>
-          +&nbsp;
-        </span>
-          Add Team Member
-        </button>
+    <div class="form-group-row">
+      <div>
+        <div class="form-group">
+          <label for="team-name">Team Name:</label>
+          <input 
+            id="team-name" 
+            #teamNameModel="ngModel" 
+            required
+            [(ngModel)]="teamName" 
+          />
+          
+        </div>
+        <div [hidden]="teamNameModel.valid || teamNameModel.pristine"
+              class="error-container">
+          Name is required
+        </div>
       </div>
+
+      <div class="form-group">
+        <label for="team-leader">Team Leader:</label>
+        <select 
+          id="team-leader" 
+          required 
+          [(ngModel)]="teamLeaderId" 
+          (change)="onSelectTeamLeader()"
+        >
+          <option *ngFor="let hero of heroes" [ngValue]="hero.id">
+            {{hero.name}}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <app-actor-form></app-actor-form>
+
+    <app-name-editor></app-name-editor>
+
+    <div class="form-group" *ngIf="teamLeaderId">
+      <label for="add-button">Team Members:</label>
+      <app-add-team-member 
+        [availableMembers]="availableMembers" 
+        (addMemberClicked)="addMember($event)"
+      ></app-add-team-member>
     </div>
 
     <ul class="heroes">
@@ -45,20 +61,11 @@
       </li>
     </ul>
 
-
-    <div *ngIf="showAddMemberSection" class="add-member-section">
-      <app-add-team-member 
-        [availableMembers]="availableMembers" 
-        (addMemberClicked)="addMember($event)"
-      ></app-add-team-member>
-    </div>
-
-
     <button 
       type="button" 
       class="add-button" 
       (click)="saveTeam()" 
-      [disabled]="!teamLeaderId || teamMembers.length === 0"
+      [disabled]="!teamName || !teamLeaderId || teamMembers.length === 0"
     >
       Save
     </button>
