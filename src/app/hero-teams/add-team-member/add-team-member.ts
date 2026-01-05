@@ -11,10 +11,10 @@ import { CommonModule } from '@angular/common';
 })
 export class AddTeamMember {
   availableMembers = input<Hero[]>([]);
-  selectedMemberId : number = 0;
+  selectedMemberId : number | null = null;
 
-  @Output() addMemberClicked = new EventEmitter<number>();
-  
+  @Output() addMemberClicked = new EventEmitter<number | null>();
+
 
   addMember() {
     console.log("Add member called in child");

@@ -10,7 +10,7 @@
             id="team-name" 
             #teamNameModel="ngModel" 
             required
-            [(ngModel)]="teamName" 
+            [(ngModel)]="heroTeam.name" 
           />
           
         </div>
@@ -25,7 +25,7 @@
         <select 
           id="team-leader" 
           required 
-          [(ngModel)]="teamLeaderId" 
+          [(ngModel)]="heroTeam.leaderId" 
           (change)="onSelectTeamLeader()"
         >
           <option *ngFor="let hero of heroes" [ngValue]="hero.id">
@@ -35,16 +35,20 @@
       </div>
     </div>
 
-    <app-actor-form></app-actor-form>
+    <div *ngIf="heroTeam.leaderId" >
+      <div class="form-group-row">
+        <div class="form-group">
+          <label for="add-button">Select Team Members:</label>
+          <app-add-team-member 
+            [availableMembers]="availableMembers" 
+            (addMemberClicked)="addMember($event)"
+          ></app-add-team-member>
+        </div>
+      </div>
 
-    <app-name-editor></app-name-editor>
-
-    <div class="form-group" *ngIf="teamLeaderId">
-      <label for="add-button">Team Members:</label>
-      <app-add-team-member 
-        [availableMembers]="availableMembers" 
-        (addMemberClicked)="addMember($event)"
-      ></app-add-team-member>
+      <div class="form-group">
+        <label for="member-select">Team Members:</label>
+      </div>
     </div>
 
     <ul class="heroes">
@@ -65,7 +69,7 @@
       type="button" 
       class="add-button" 
       (click)="saveTeam()" 
-      [disabled]="!teamName || !teamLeaderId || teamMembers.length === 0"
+      [disabled]="!heroTeam.name || !heroTeam.leaderId || teamMembers.length === 0"
     >
       Save
     </button>
@@ -80,16 +84,20 @@
           <th>Leader</th>
           <th>Members</th>
         </tr>
-        <tr *ngFor="let team of allTeams">
-          <td>{{team.id}}</td>
-          <td>{{team.name}}</td>
-          <td>{{team.leader.name}}</td>
-          <td>
-            <ul>
-              <li *ngFor="let member of team.members">{{member.name}}</li>
-            </ul>
-          </td>
-        </tr>
+        @for (team of allTeams; track team.id) {
+          <tr>
+            <td>{{ team.id }}</td>
+            <td>{{ team.name }}</td>
+            <td>{{ team.leader.name }}</td>
+            <td>
+              <ul>
+                @for (member of team.members; track member.id) {
+                  <li>{{ member.name }}</li>
+                }
+              </ul>
+            </td>
+          </tr>
+        }
       </tbody>
     </table>
   </div>

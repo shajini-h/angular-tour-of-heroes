@@ -1,19 +1,18 @@
 import { Component } from '@angular/core';
-import { Hero, Team } from '../hero';
+import { Hero } from '../hero';
 import { HeroService } from '../hero.service';
 import { FormsModule } from '@angular/forms';
 import { AddTeamMember } from './add-team-member/add-team-member';
 import { CommonModule } from '@angular/common';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { RouterLink } from '@angular/router';
-import { ActorFormComponent } from '../actor-form/actor-form';
-import { NameEditor } from '../name-editor/name-editor';
+import { HeroTeam } from './heroTeam';
 
 @Component({
   selector: 'app-hero-teams',
   templateUrl: './hero-teams.html',
   styleUrl: './hero-teams.scss',
-  imports: [FormsModule, AddTeamMember, CommonModule, RouterLink, ActorFormComponent, NameEditor]
+  imports: [FormsModule, AddTeamMember, CommonModule, RouterLink]
 })
 export class HeroTeams {
   constructor(
@@ -21,15 +20,14 @@ export class HeroTeams {
     private spinner: NgxSpinnerService
 ) {}
 
-  teamName: string = '';
-  teamLeaderId: number | null = null;
+  heroTeam: HeroTeam = new HeroTeam();
 
   heroes: Hero[] = [];
 
   availableMembers: Hero[] = [];
   teamMembers: Hero[] = [];
 
-  allTeams: Team[] = [];  
+  allTeams: HeroTeam[] = [];  
 
   getHeroes() : void {
     this.spinner.show();
@@ -45,13 +43,18 @@ export class HeroTeams {
     this.getTeamDetails();
   }
 
+  getHeroDetails(id: number) : Hero {
+    return this.heroes.filter(h => h.id === id)[0];
+  }
+
   updateAvailableMembers(array: Hero[]) {
     this.availableMembers = array.filter(h => {
-      return h.id !== this.teamLeaderId && !this.teamMembers.map(m => m.id).includes(h.id);
+      return h.id !== this.heroTeam.leaderId && !this.teamMembers.map(m => m.id).includes(h.id);
     });
   }
 
   onSelectTeamLeader() {
+    this.teamMembers = this.teamMembers.filter(m => m.id !== this.heroTeam.leaderId);
     this.updateAvailableMembers(this.heroes);
   }
 
@@ -67,14 +70,13 @@ export class HeroTeams {
   }
 
   saveTeam () {
-    const teamLeaderHero = this.heroes.filter(h => h.id === this.teamLeaderId)
-
     this.spinner.show();
     this.heroService.addTeam({
-      name: this.teamName,
-      leader: teamLeaderHero[0],
+      name: this.heroTeam.name,
+      leaderId: this.heroTeam.leaderId,
+      leader: this.getHeroDetails(this.heroTeam.leaderId!),
       members: this.teamMembers
-    } as Team).subscribe({
+    } as HeroTeam).subscribe({
       next: (team) => {
         this.spinner.hide();
       },
@@ -84,9 +86,9 @@ export class HeroTeams {
     });
 
     this.getTeamDetails();
-    this.teamLeaderId = 0;
+    this.heroTeam.leaderId = 0;
     this.teamMembers = [];
-    this.teamName = '';
+    this.heroTeam.name = '';
   }
 
   getTeamDetails() {

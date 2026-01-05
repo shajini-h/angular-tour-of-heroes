@@ -40,7 +40,6 @@ import { BrowserAnimationsModule, provideAnimations } from '@angular/platform-br
     HeroDetail,
     Messages,
     HeroSearch,
-   
   ],
   providers: [
     provideBrowserGlobalErrorListeners(),

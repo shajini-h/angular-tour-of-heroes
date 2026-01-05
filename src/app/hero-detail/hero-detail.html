@@ -9,26 +9,25 @@
           class="hero-image"
         />
       </div>
-      
-      <div class="hero-details">
-        <div>Hero name:</div>
-        <div><input id="hero-name" [(ngModel)]="hero.name" placeholder="name"></div>
+      <form [formGroup]="profileForm" (ngSubmit)="save()">
+        <div class="hero-details">
+        
+          <div>Hero name:</div>
+          <div><input id="hero-name" formControlName="name" placeholder="name"></div>
 
-        <div>Id:</div>
-        <div>{{ hero.id }}</div>
+          <div>Id:</div>
+          <div>{{ hero.id }}</div>
 
-        <div>Age:</div>
-        <div>{{ hero.age }}</div>
+          <div>Age:</div>
+          <div><input id="hero-age" formControlName="age" placeholder="age"></div>
 
-        <div>Description:</div>
-        <div>{{ hero.description }}</div>
-      </div>
+          <div>Description:</div>
+          <div><input id="hero-description" formControlName="description" placeholder="description"></div>
+        
+        </div>
+        <button type="button" (click)="goBack()">Go Back</button>
+        <button type="submit">Save</button>
+      </form>
     </div>
-
-    <div>
-      <button type="button" (click)="goBack()">Go Back</button>
-      <button type="button" (click)="save()">Save</button>
-    </div>
-
 </div>
 

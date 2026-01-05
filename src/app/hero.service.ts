@@ -1,8 +1,9 @@
 import { Injectable } from '@angular/core';
-import { Hero, Team } from './hero';
+import { Hero } from './hero';
 import { catchError, Observable, of, tap } from 'rxjs';
 import { MessageService } from './message.service';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HeroTeam } from './hero-teams/heroTeam';
 
 @Injectable({
   providedIn: 'root'
@@ -44,17 +45,17 @@ export class HeroService {
     )
   }
 
-  getTeams(): Observable<Team[]> {
-    return this.http.get<Team[]>(`${this.teamsUrl}`).pipe(
+  getTeams(): Observable<HeroTeam[]> {
+    return this.http.get<HeroTeam[]>(`${this.teamsUrl}`).pipe(
       tap(_ => this.log('fetched teams')),
-      catchError(this.handleError<Team[]>('getTeams', []))
+      catchError(this.handleError<HeroTeam[]>('getTeams', []))
     )
   }
 
-  addTeam(team: Team): Observable<Team> {
-    return this.http.post<Team>(this.teamsUrl, team, this.httpOptions).pipe(
-      tap((newTeam: Team) => this.log(`added team w id=${newTeam.id}`)),
-      catchError(this.handleError<Team>('addTeam'))
+  addTeam(team: HeroTeam): Observable<HeroTeam> {
+    return this.http.post<HeroTeam>(this.teamsUrl, team, this.httpOptions).pipe(
+      tap((newTeam: HeroTeam) => this.log(`added team w id=${newTeam.id}`)),
+      catchError(this.handleError<HeroTeam>('addTeam'))
     );
   }
 
